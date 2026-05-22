@@ -64,7 +64,7 @@ impl GreetService for Greeter {
             greeting: format!("Hello, {name}!"),
             ..Default::default()
         });
-        if let Some(id) = ctx.extensions.get::<RequestId>() {
+        if let Some(id) = ctx.extensions().get::<RequestId>() {
             res = res.with_trailer(
                 http::header::HeaderName::from_static(middleware::HEADER_NAME),
                 id.0.clone(),
@@ -222,7 +222,7 @@ mod tests {
     #[test]
     fn greet_echoes_request_id_trailer_when_present() {
         let mut ctx = RequestContext::default();
-        ctx.extensions
+        ctx.extensions_mut()
             .insert(RequestId(http::HeaderValue::from_static("trace-xyz")));
         let req = GreetRequest {
             name: "Ada".into(),

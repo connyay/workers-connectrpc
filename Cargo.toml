@@ -17,11 +17,11 @@ worker-macros = { version = "0.8", features = ["http"] }
 
 # ConnectRPC core — disable the default `zstd` and `streaming` features which
 # pull in C bindings / platform bits that don't build on wasm32-unknown-unknown.
-connectrpc = { version = "0.4", default-features = false }
+connectrpc = { version = "0.6", default-features = false }
 
 # Protobuf runtime used by generated code.
-buffa = { version = "0.5", features = ["json"] }
-buffa-types = { version = "0.5", features = ["json"] }
+buffa = { version = "0.6", features = ["json"] }
+buffa-types = { version = "0.6", features = ["json"] }
 
 # Serde derives are required by the generated JSON codec.
 serde = { version = "1", features = ["derive"] }
@@ -38,4 +38,4 @@ futures = "0.3"
 tower = { version = "0.5", features = ["util"] }
 
 [build-dependencies]
-connectrpc-build = { version = "0.4" }
+connectrpc-build = { version = "0.6" }
